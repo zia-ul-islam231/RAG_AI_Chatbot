@@ -1,0 +1,25 @@
+THREE-PERSON PRESENTATION — EQUAL RESPONSIBILITIES
+
+ZIA UL ISLAM — PDF PROCESSING & KNOWLEDGE BASE
+"My responsibility is the document preparation stage. First, PyMuPDF extracts selectable text page by page. I clean and divide long text into overlapping chunks. Each chunk keeps its page number as metadata. The chunks are converted into embeddings through the embedding function and stored in a ChromaDB collection. This prepares the PDF for semantic search."
+
+HAZZA — EMBEDDINGS, RETRIEVAL & GENERATION
+"My responsibility is the RAG intelligence layer. Gemini converts document chunks and user questions into vectors called embeddings. The query vector is used to search ChromaDB for the most relevant passages. I then build the context and a prompt that instructs Gemini to answer from the PDF only. This reduces unsupported answers."
+
+IRSHAD — APPLICATION, INTEGRATION & VOICE
+"My responsibility is the user-facing application. Streamlit provides the upload, settings, chat, and session-state interface. I connect the PDF-processing and RAG modules. Whisper converts a recorded question into text, and the same RAG pipeline answers it. Edge TTS converts the answer into speech."
+
+DEMO FLOW
+1. Upload a PDF.
+2. Show that it is split and indexed.
+3. Ask a typed question and show a grounded answer.
+4. Record a voice question.
+5. Show the transcription and play the spoken answer.
+
+KEY TERMS
+RAG: Retrieve relevant information, then generate an answer.
+Chunk: A smaller segment of a document.
+Embedding: A vector representation of text.
+ChromaDB: A vector database for similarity search.
+Whisper: Speech-to-text.
+Edge TTS: Text-to-speech.
