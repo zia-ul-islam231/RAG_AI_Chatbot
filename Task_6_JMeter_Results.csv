@@ -1,0 +1,3 @@
+Test,Samples,Average_ms,Minimum_ms,Maximum_ms,Throughput,Error_percent,Duration,Evidence_note
+5 concurrent users,50 (expected from 5 users x 10 loops; user did not separately confirm the Samples cell),Not provided,0,47,Not provided,0 (user reported test passed; exact Error % cell not separately supplied),Not provided,User reported the test passed and saved the CSV; exact full Summary Report metrics were not supplied.
+20 concurrent users,200,1,0,30,Not independently confirmed; user supplied '21.0sec' which may be duration,0,21.0 sec (interpreted from user-provided value; verify against JMeter),"User supplied values in this order: 200, 1, 0, 30, 21.0sec, 0."

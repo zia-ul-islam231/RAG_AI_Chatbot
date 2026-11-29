@@ -1,0 +1,31 @@
+/Users/ziaulislam/Desktop/RAG_AI_Chatbot_Equal_Distribution/venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+test_embedding_function_is_called_for_document_chunks (test_assignment3.TestKnowledgeBase.test_embedding_function_is_called_for_document_chunks) ... ok
+test_image_only_or_no_text_pdf_is_rejected (test_assignment3.TestKnowledgeBase.test_image_only_or_no_text_pdf_is_rejected) ... ok
+test_valid_pdf_is_added_to_chromadb (test_assignment3.TestKnowledgeBase.test_valid_pdf_is_added_to_chromadb) ... ok
+test_corrupted_pdf_is_rejected (test_assignment3.TestPDFExtraction.test_corrupted_pdf_is_rejected) ... ok
+test_empty_pdf_bytes_are_rejected (test_assignment3.TestPDFExtraction.test_empty_pdf_bytes_are_rejected) ... ok
+test_page_numbers_are_one_based (test_assignment3.TestPDFExtraction.test_page_numbers_are_one_based) ... ok
+test_valid_pdf_text_is_extracted (test_assignment3.TestPDFExtraction.test_valid_pdf_text_is_extracted) ... ok
+test_answer_question_uses_fallback_for_empty_model_answer (test_assignment3.TestRAGAssistant.test_answer_question_uses_fallback_for_empty_model_answer) ... ok
+test_answer_question_uses_requested_language_and_context (test_assignment3.TestRAGAssistant.test_answer_question_uses_requested_language_and_context) ... ok
+test_embed_text_rejects_empty_embedding_response (test_assignment3.TestRAGAssistant.test_embed_text_rejects_empty_embedding_response) ... ok
+test_embed_text_returns_embedding_values (test_assignment3.TestRAGAssistant.test_embed_text_returns_embedding_values) ... ok
+test_retrieve_context_calls_embedding_with_query_task (test_assignment3.TestRAGAssistant.test_retrieve_context_calls_embedding_with_query_task) ... ok
+test_retrieve_context_returns_page_and_document (test_assignment3.TestRAGAssistant.test_retrieve_context_returns_page_and_document) ... ok
+test_retrieve_context_without_collection_is_rejected (test_assignment3.TestRAGAssistant.test_retrieve_context_without_collection_is_rejected) ... ok
+test_boundary_1199_characters (test_assignment3.TestSplitText.test_boundary_1199_characters) ... ok
+test_boundary_1200_characters (test_assignment3.TestSplitText.test_boundary_1200_characters) ... ok
+test_boundary_1201_characters_creates_overlap (test_assignment3.TestSplitText.test_boundary_1201_characters_creates_overlap) ... ok
+test_chunks_use_requested_overlap (test_assignment3.TestSplitText.test_chunks_use_requested_overlap) ... ok
+test_empty_text_returns_no_chunks (test_assignment3.TestSplitText.test_empty_text_returns_no_chunks) ... ok
+test_negative_overlap_is_rejected (test_assignment3.TestSplitText.test_negative_overlap_is_rejected) ... ok
+test_overlap_equal_to_chunk_size_is_rejected (test_assignment3.TestSplitText.test_overlap_equal_to_chunk_size_is_rejected) ... ok
+test_text_shorter_than_chunk_size (test_assignment3.TestSplitText.test_text_shorter_than_chunk_size) ... ok
+test_whitespace_is_normalized (test_assignment3.TestSplitText.test_whitespace_is_normalized) ... ok
+test_zero_chunk_size_is_rejected (test_assignment3.TestSplitText.test_zero_chunk_size_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.037s
+
+OK

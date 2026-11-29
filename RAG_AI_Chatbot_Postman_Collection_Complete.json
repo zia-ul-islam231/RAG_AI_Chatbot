@@ -1,0 +1,186 @@
+{
+  "info": {
+    "_postman_id": "a3f9d6d2-6d2c-4b1f-9b8e-3e6a8f5c3003",
+    "name": "RAG AI Chatbot API - SQE Assignment 3",
+    "description": "Postman tests for the local FastAPI API. The /ask endpoint currently validates and echoes the question; its answer is a static validation message, not a Gemini/RAG-generated answer.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "API01 - Health Check (GET)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response is JSON', function () { pm.response.to.be.json; });",
+              "const data = pm.response.json();",
+              "pm.test('Health status is healthy', function () { pm.expect(data.status).to.eql('healthy'); });",
+              "pm.test('Service name is correct', function () { pm.expect(data.service).to.eql('RAG AI Chatbot API'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API02 - Home Endpoint (GET)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            ""
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test('API status is success', function () { pm.expect(data.status).to.eql('success'); });",
+              "pm.test('Home message is present', function () { pm.expect(data.message).to.eql('RAG AI Chatbot API is running'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API03 - Submit Valid Question (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"What is an AI agent?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/ask",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "ask"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test('Response status is success', function () { pm.expect(data.status).to.eql('success'); });",
+              "pm.test('Question is echoed correctly', function () { pm.expect(data.question).to.eql('What is an AI agent?'); });",
+              "pm.test('Answer field is a non-empty string', function () { pm.expect(data.answer).to.be.a('string').and.not.empty; });",
+              "pm.test('Validation message is present', function () { pm.expect(data.message).to.eql('Question received successfully'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API04 - Empty Question (Negative POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/ask",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "ask"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 422 for invalid input', function () { pm.response.to.have.status(422); });",
+              "const data = pm.response.json();",
+              "pm.test('Validation error details are returned', function () { pm.expect(data).to.have.property('detail'); });",
+              "pm.test('Error identifies the question field', function () { pm.expect(JSON.stringify(data.detail)).to.include('question'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

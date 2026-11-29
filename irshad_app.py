@@ -319,14 +319,21 @@ with st.sidebar:
         type=["pdf"],
         help="Upload a text-based PDF.",
     )
-
     if uploaded_pdf and st.session_state.pdf_name != uploaded_pdf.name:
         try:
+            if not uploaded_pdf.name.lower().endswith(".pdf"):
+                raise ValueError("Only PDF files are allowed.")
+
+            pdf_bytes = uploaded_pdf.getvalue()
+
+            if not pdf_bytes.startswith(b"%PDF-"):
+                raise ValueError("Invalid PDF file. Please upload a valid PDF.")
+
             assistant = get_assistant()
 
             with st.spinner("Processing your PDF and creating embeddings..."):
                 collection, count = build_knowledge_base(
-                    uploaded_pdf.getvalue(),
+                    pdf_bytes,
                     assistant.embed_text,
                 )
 
@@ -334,7 +341,6 @@ with st.sidebar:
             st.session_state.pdf_name = uploaded_pdf.name
             st.session_state.pdf_chunks = count
             st.session_state.messages = []
-
             st.success("Your document is ready!")
 
         except Exception as error:

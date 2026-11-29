@@ -1,0 +1,42 @@
+[
+  {
+    "id": "SEL01",
+    "description": "Question before PDF upload",
+    "status": "PASS"
+  },
+  {
+    "id": "SEL02",
+    "description": "Select Urdu language",
+    "status": "PASS"
+  },
+  {
+    "id": "SEL03",
+    "description": "PDF upload control is available",
+    "status": "PASS"
+  },
+  {
+    "id": "SEL04",
+    "description": "Clear conversation button is available",
+    "status": "PASS"
+  },
+  {
+    "id": "SEL05",
+    "description": "Upload valid PDF successfully",
+    "status": "PASS"
+  },
+  {
+    "id": "SEL06",
+    "description": "Chatbot generates an answer from uploaded PDF",
+    "status": "PASS"
+  },
+  {
+    "id": "SEL07",
+    "description": "Clear conversation removes chat history",
+    "status": "PASS"
+  },
+  {
+    "id": "SEL08",
+    "description": "Inspect non-PDF upload rejection",
+    "status": "PASS"
+  }
+]
