@@ -1,0 +1,24 @@
+{
+  "name": "rag_ai_chatbot_equal_distribution",
+  "version": "1.0.0",
+  "description": "| Member | Owned file | Responsibility | |---|---|---| | Zia ul Islam | `zia_pdf_processing.py` | PDF extraction, text cleaning/chunking, page metadata, ChromaDB knowledge-base construction | | Hazza | `hazza_rag.py` | Gemini configuration, document/query embeddings, vector retrieval, context building, prompt engineering, answer generation | | Irshad | `irshad_app.py` | Streamlit UI, upload flow, session state, chat history, Whisper voice input, Edge TTS voice output, integration |",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zia-ul-islam231/RAG_AI_Chatbot.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/zia-ul-islam231/RAG_AI_Chatbot/issues"
+  },
+  "homepage": "https://github.com/zia-ul-islam231/RAG_AI_Chatbot#readme",
+  "dependencies": {
+    "selenium-webdriver": "^4.51.0"
+  }
+}

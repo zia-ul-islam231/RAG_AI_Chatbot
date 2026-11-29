@@ -1,8 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Secrets
 .env
 .env.*
 !.env.example
-__pycache__/
-*.pyc
-.venv/
-venv/
+
+# Node.js
+node_modules/
+
+# macOS
 .DS_Store
+
+# Logs and temporary files
+*.log
+.pytest_cache/
+.coverage
